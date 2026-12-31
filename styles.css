@@ -7,227 +7,175 @@
 }
 
 :root {
-  --meadow: #b9d99a;
-  --turf: #8fbe6c;
-  --leaf: #4d8a45;
-  --water: #3f86c4;
-  --brick: #c9552f;
-  --woad: #1f3763;
-  --woad-soft: #4c5f85;
-  --paper: #fff;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
-  --width: 76rem;
+  --ink: #fff;
+  --paper: #000;
+  --ultramarine: #3333ff; /* the one colour */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --width: 84rem;
+  --edge: max(var(--gutter), calc((100% - var(--width)) / 2));
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   background: var(--paper);
-  color: var(--woad);
+  color: var(--ink);
   font: 400 1.125rem/1.6 "Overpass", system-ui, sans-serif;
 }
 
 h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3, dt { font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
 
-h1, h2, h3 {
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
+a { color: inherit; text-decoration-color: var(--ultramarine); text-decoration-thickness: 0.14em; text-underline-offset: 0.25em; }
+a:hover { background: var(--ultramarine); color: var(--ink); text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
-h3 { font-size: 2.25rem; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.defs { position: absolute; width: 0; height: 0; }
 
-a { color: inherit; text-underline-offset: 0.2em; }
-a:hover { text-decoration-thickness: 0.15em; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
-
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.skip {
-  position: absolute;
-  z-index: 2;
-  left: 1rem;
-  top: -5rem;
-  padding: 0.75rem 1rem;
-  background: var(--paper);
-}
+.skip { position: absolute; z-index: 2; left: 1rem; top: -5rem; padding: 0.75rem 1rem; background: var(--ink); color: var(--paper); }
 .skip:focus { top: 1rem; }
 
 .lede { font-size: 1.375rem; line-height: 1.45; font-weight: 600; }
-
-.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
-.links a { padding: 0.4rem 0; font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.links a { padding: 0.3rem 0; font-weight: 700; }
 
 /* Hero */
+.hero { --bar: 5rem; --line: #4a4a4a; display: grid; grid-template-rows: var(--bar) 1fr; min-height: min(100svh, 76rem); overflow: hidden; }
 
-.meadow {
-  display: flex;
-  flex-direction: column;
-  min-height: min(100svh, 56rem);
-  overflow: hidden;
-  background: var(--meadow);
-}
-
-.masthead {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  width: 100%;
-  max-width: calc(var(--width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 1.25rem var(--gutter);
-}
-
-.wordmark {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.375rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-
-nav { display: flex; gap: 1.5rem; }
-nav a { padding: 0.4rem 0; font-weight: 700; text-decoration: none; }
-nav a:hover { text-decoration: underline; text-decoration-thickness: 0.15em; }
-
-.hero {
-  flex: 1;
+.masthead { position: relative; z-index: 1; display: flex; justify-content: space-between; background: var(--paper); border-bottom: 1px solid var(--line); }
+.castle { display: grid; place-items: center; width: calc(var(--gutter) * 2 + 3.25rem); border-right: 1px solid var(--line); }
+.castle:hover { background: none; }
+.castle svg { display: block; width: 3.25rem; }
+.castle path { fill: none; stroke: var(--ultramarine); stroke-width: 34; transition: fill 0.2s; }
+.castle:hover path { fill: var(--ultramarine); }
+nav { display: flex; }
+nav a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: 2rem;
-  width: 100%;
-  max-width: calc(var(--width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 1rem var(--gutter) 3rem;
-}
-
-.hero-text { position: relative; z-index: 1; }
-.hero h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 1; font-weight: 900; }
-.hero p { max-width: 27em; margin: 1.5rem 0 2rem; font-size: 1.25rem; line-height: 1.5; }
-
-.button {
-  display: inline-block;
-  padding: 0.85rem 1.4rem 0.7rem;
-  border-radius: 6px;
-  background: var(--woad);
-  color: var(--paper);
-  font-weight: 700;
+  place-items: center;
+  padding: 0.2rem clamp(1.75rem, 3.2vw, 3.25rem) 0;
+  border-left: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
 }
-.button:hover { background: #142649; }
-.button:focus-visible { outline-color: var(--woad); border-radius: 6px; }
+:is(.castle, nav a):focus-visible { outline-offset: -6px; }
 
-.fort { display: block; width: 100%; overflow: visible; }
+.plate { container-type: inline-size; position: relative; align-self: center; justify-self: center; width: min(100% - 2 * var(--gutter), (100svh - var(--bar)) * 1.647); min-width: min(100% - 2 * var(--gutter), 72rem); }
+.plate svg { display: block; width: 100%; overflow: visible; }
+.plate .tall { display: none; }
 
-.ditch, .water { fill: none; stroke-linejoin: round; }
-.ditch { stroke: var(--turf); stroke-width: 150; }
-.water { stroke: var(--water); stroke-width: 0; }
-.wall { fill: #ecd9b4; stroke: var(--brick); stroke-width: 13; stroke-linejoin: round; }
-.paths { fill: none; stroke: #fff6dc; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
-.paths path { stroke-dasharray: 1; }
-.square { fill: #fff6dc; }
-.houses { fill: var(--brick); }
-.trees, .tree { fill: var(--leaf); }
+.map .hatch, .map .grid, .map .mark { fill: none; }
+.map .hatch { stroke: #6b6b6b; stroke-width: 2; }
+.map .walls { fill: none; stroke: #c4c4c4; stroke-width: 7; stroke-linejoin: round; }
+.map .rooms { fill: var(--paper); }
+.map .grid { stroke: #2e2e2e; stroke-width: 1.5; }
+.map .mark { stroke: #c4c4c4; stroke-width: 3; fill: var(--paper); }
+.map .solid { fill: #c4c4c4; }
+.route { fill: none; stroke: var(--ultramarine); stroke-width: 8; stroke-dasharray: 18 14; stroke-linejoin: round; }
+.start { fill: none; stroke: var(--ultramarine); stroke-width: 9; }
+.walked { fill: none; stroke: #fff; stroke-width: 20; stroke-dasharray: 1; }
+
+/* The moat is full when the page opens, then dries up pool by pool.
+   Without motion it is simply dry. */
+.pools ellipse { fill: #fff; transform: scale(0); transform-box: fill-box; transform-origin: center; }
+
+.name { fill: var(--ink); }
+
+/* Lined up with the rooms drawn at 19 to 11 squares either side of the middle */
+.pitch > * { position: absolute; top: 58.5%; height: 25.4%; width: 20.57%; display: grid; align-content: center; justify-items: start; padding: 0 1.5cqw; }
+.pitch h1 { left: 1.14%; font-size: 1.95cqw; }
+.pitch > div { right: 1.14%; }
+.pitch p { font-size: 1.22cqw; line-height: 1.42; }
+.pitch a { margin-top: 0.6cqw; font-size: 1.22cqw; font-weight: 700; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .water { animation: drain 2.4s 0.5s cubic-bezier(0.5, 0, 0.3, 1) backwards; }
-  .trees circle { transform-box: fill-box; transform-origin: center; animation: grow 0.6s 2.3s ease-out backwards; }
-  .paths path { animation: walk 1.8s 2.4s ease-in-out backwards; }
+  /* 1. From black, the map draws itself, starting in the middle */
+  .map .grid { animation: rule 1.6s 0.3s ease-in-out backwards; }
+  .map .walls > * { animation: draw 0.9s calc(0.3s + var(--w) * 1s) ease-in-out backwards; }
+  .map .hatch path { animation: scratch 0.5s calc(0.8s + var(--w) * 1s) ease-out backwards; }
+  .map .mark, .map .solid { animation: appear 0.5s 1.8s backwards; }
+  /* 2. Then the lettering is traced and filled, and the rest of the site arrives */
+  .name { animation: letter 1.5s 2.1s ease-in-out backwards; }
+  .masthead, .pitch > *, main, footer { animation: appear 0.8s 2.8s backwards; }
+  /* 3. The moat fills, then dries up */
+  .pools ellipse { animation: moat calc(2.6s + var(--d) * 2s) calc(3.1s + var(--d) * 0.3s); }
+  .water { animation: ripple 8s linear; }
+  /* 4. The trail leads out */
+  .start { animation: appear 0.4s 6.9s backwards; }
+  .walked { animation: walk 2.6s 7.1s ease-in-out backwards; }
 }
-@keyframes drain { from { stroke-width: 150; } }
-@keyframes grow { from { transform: scale(0); } }
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes scratch { from { stroke-dasharray: 26; stroke-dashoffset: 26; } to { stroke-dasharray: 26; stroke-dashoffset: 0; } }
+@keyframes rule { from { stroke-dasharray: 2800; stroke-dashoffset: 2800; } to { stroke-dasharray: 2800; stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes letter {
+  from { fill: transparent; stroke: #fff; stroke-width: 12; stroke-dasharray: 5500; stroke-dashoffset: 5500; }
+  65% { fill: transparent; stroke: #fff; stroke-width: 12; stroke-dasharray: 5500; stroke-dashoffset: 0; }
+  to { stroke: #fff; stroke-width: 0; stroke-dasharray: 5500; stroke-dashoffset: 0; }
+}
+@keyframes moat {
+  from { transform: scale(0); animation-timing-function: ease-out; }
+  18%, 58% { transform: scale(1); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
+  to { transform: scale(0); }
+}
+@keyframes ripple { from { transform: translateX(-84px); } }
 @keyframes walk { from { stroke-dashoffset: 1; } }
 
 /* Projects */
-
-.projects, .about {
-  max-width: calc(var(--width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
-}
-
+.projects { padding: clamp(4.5rem, 10vw, 9rem) var(--edge); }
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
   align-items: center;
-  gap: 2rem clamp(2rem, 5vw, 4.5rem);
-  margin-top: 3.5rem;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
-.project > div { display: grid; gap: 1rem; max-width: 36rem; }
-.picture { display: block; width: 100%; border-radius: 6px; }
-.facts { color: var(--woad-soft); }
+.project > div { display: grid; gap: 1.1rem; max-width: 34rem; }
+.project h3 { font-size: clamp(2.75rem, 6vw, 5rem); font-weight: 900; line-height: 1; }
+.picture { display: block; width: 100%; background: var(--ink); }
 
 /* Values */
-
-.values { background: var(--woad); color: var(--paper); }
-.values-inner {
-  max-width: calc(var(--width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
-}
-.opening {
-  max-width: 33em;
-  margin-top: 2rem;
-  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
-  line-height: 1.4;
-}
-.values dl { display: grid; gap: 2.75rem; margin-top: clamp(3rem, 6vw, 5rem); }
-.values dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0.6rem clamp(2rem, 5vw, 4.5rem);
-}
-.values dt {
-  color: var(--meadow);
-  font-size: clamp(1.625rem, 3vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-.values dd { max-width: 36rem; font-size: 1.25rem; line-height: 1.55; }
+.values { padding: clamp(4.5rem, 10vw, 9rem) var(--edge); border-block: 6px double var(--ink); }
+.opening { max-width: 30em; margin-top: 2rem; font-size: clamp(1.5rem, 3vw, 2.375rem); line-height: 1.32; font-weight: 600; letter-spacing: -0.01em; }
+.values dl { display: grid; gap: clamp(2.25rem, 4vw, 3.5rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
+.values dl > div, .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 0.75rem clamp(2rem, 6vw, 6rem); }
+.values dt { font-size: clamp(1.75rem, 3.6vw, 3rem); }
+.values dd { max-width: 34rem; font-size: 1.1875rem; line-height: 1.55; }
 
 /* About */
+.about { padding: clamp(4.5rem, 10vw, 9rem) var(--edge); row-gap: 1.75rem; }
+.about > div { display: grid; gap: 1.25rem; max-width: 34rem; }
 
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem var(--edge); background: var(--ultramarine); color: var(--ink); }
+footer a { font-weight: 700; text-decoration-color: currentColor; }
+footer a:hover { background: var(--paper); color: var(--ink); }
+
+@media (max-width: 80rem) {
+  .hero { min-height: 0; }
+  .plate { width: calc(100% - 2 * var(--gutter)); min-width: 0; }
+  .pitch { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin: 0 calc(-1 * var(--gutter)); padding: 2.5rem var(--gutter) 3.5rem; background: var(--paper); border-top: 1px solid var(--line); }
+  .pitch > * { position: static; display: block; width: auto; height: auto; padding: 0; }
+  .pitch h1 { font-size: 2rem; }
+  .pitch p { font-size: 1.125rem; line-height: 1.5; }
+  .pitch a { display: inline-block; margin-top: 0.6rem; font-size: 1.125rem; }
 }
-.about > div { display: grid; gap: 1.25rem; max-width: 36rem; }
-
-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding: 1.5rem max(var(--gutter), calc((100% - var(--width)) / 2));
-  background: var(--meadow);
-}
-
 @media (max-width: 48rem) {
-  .meadow { min-height: 0; }
-  .hero, .project, .about, .values dl > div { grid-template-columns: minmax(0, 1fr); }
-  .hero { gap: 3rem; padding-bottom: 4rem; }
+  .hero { --bar: 4rem; }
+  .castle { width: 4rem; border-right: 0; }
+  .castle svg { width: 2.5rem; }
+  nav { flex: 1; }
+  nav a { flex: auto; padding-inline: 0.25rem; font-size: clamp(0.6875rem, 3.3vw, 0.875rem); letter-spacing: 0.03em; }
+  .plate { max-width: 36rem; }
+  .plate .wide { display: none; }
+  .plate .tall { display: block; }
+  .pitch, .project, .about, .values dl > div { grid-template-columns: minmax(0, 1fr); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
