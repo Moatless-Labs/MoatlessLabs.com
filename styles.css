@@ -1,0 +1,233 @@
+/* Bundled so that the site makes no outside requests */
+@font-face {
+  font-family: "Overpass";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/overpass-latin.woff2") format("woff2");
+}
+
+:root {
+  --meadow: #b9d99a;
+  --turf: #8fbe6c;
+  --leaf: #4d8a45;
+  --water: #3f86c4;
+  --brick: #c9552f;
+  --woad: #1f3763;
+  --woad-soft: #4c5f85;
+  --paper: #fff;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --width: 76rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--woad);
+  font: 400 1.125rem/1.6 "Overpass", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, dl, dd { margin: 0; }
+
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h3 { font-size: 2.25rem; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.15em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+}
+.skip:focus { top: 1rem; }
+
+.lede { font-size: 1.375rem; line-height: 1.45; font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.links a { padding: 0.4rem 0; font-weight: 700; }
+
+/* Hero */
+
+.meadow {
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 56rem);
+  overflow: hidden;
+  background: var(--meadow);
+}
+
+.masthead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  width: 100%;
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+nav { display: flex; gap: 1.5rem; }
+nav a { padding: 0.4rem 0; font-weight: 700; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 0.15em; }
+
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 1rem var(--gutter) 3rem;
+}
+
+.hero-text { position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 1; font-weight: 900; }
+.hero p { max-width: 27em; margin: 1.5rem 0 2rem; font-size: 1.25rem; line-height: 1.5; }
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.4rem 0.7rem;
+  border-radius: 6px;
+  background: var(--woad);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: #142649; }
+.button:focus-visible { outline-color: var(--woad); border-radius: 6px; }
+
+.fort { display: block; width: 100%; overflow: visible; }
+
+.ditch, .water { fill: none; stroke-linejoin: round; }
+.ditch { stroke: var(--turf); stroke-width: 150; }
+.water { stroke: var(--water); stroke-width: 0; }
+.wall { fill: #ecd9b4; stroke: var(--brick); stroke-width: 13; stroke-linejoin: round; }
+.paths { fill: none; stroke: #fff6dc; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.paths path { stroke-dasharray: 1; }
+.square { fill: #fff6dc; }
+.houses { fill: var(--brick); }
+.trees, .tree { fill: var(--leaf); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .water { animation: drain 2.4s 0.5s cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+  .trees circle { transform-box: fill-box; transform-origin: center; animation: grow 0.6s 2.3s ease-out backwards; }
+  .paths path { animation: walk 1.8s 2.4s ease-in-out backwards; }
+}
+@keyframes drain { from { stroke-width: 150; } }
+@keyframes grow { from { transform: scale(0); } }
+@keyframes walk { from { stroke-dashoffset: 1; } }
+
+/* Projects */
+
+.projects, .about {
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  margin-top: 3.5rem;
+}
+.project > div { display: grid; gap: 1rem; max-width: 36rem; }
+.picture { display: block; width: 100%; border-radius: 6px; }
+.facts { color: var(--woad-soft); }
+
+/* Manifesto */
+
+.manifesto { background: var(--woad); color: var(--paper); }
+.manifesto-inner {
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+}
+.opening {
+  max-width: 33em;
+  margin-top: 2rem;
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  line-height: 1.4;
+}
+.manifesto dl { display: grid; gap: 2.75rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.manifesto dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0.6rem clamp(2rem, 5vw, 4.5rem);
+}
+.manifesto dt {
+  color: var(--meadow);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.manifesto dd { max-width: 36rem; font-size: 1.25rem; line-height: 1.55; }
+
+/* About */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+}
+.about > div { display: grid; gap: 1.25rem; max-width: 36rem; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem max(var(--gutter), calc((100% - var(--width)) / 2));
+  background: var(--meadow);
+}
+
+@media (max-width: 48rem) {
+  .meadow { min-height: 0; }
+  .hero, .project, .about, .manifesto dl > div { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 3rem; padding-bottom: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

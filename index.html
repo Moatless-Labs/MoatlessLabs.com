@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moatless Labs</title>
+  <meta name="description" content="Moatless Labs makes open source software that you can run yourself and are free to leave.">
+  <meta property="og:title" content="Moatless Labs">
+  <meta property="og:description" content="Open source software that you can run yourself and are free to leave.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#b9d99a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="meadow">
+    <header class="masthead">
+      <a class="wordmark" href="#top" id="top">
+        <img src="favicon.svg" alt="" width="36" height="36">
+        Moatless Labs
+      </a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#about">About us</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>We make software you’re free to leave.</h1>
+        <p>It’s open source, and you can run it on your own server. If you stay, it should be because you like it.</p>
+        <a class="button" href="#projects">See the projects</a>
+      </div>
+
+      <!-- A star fort from above. Its moat drains when the page loads, and
+           footpaths then cross the grass to every gate. -->
+      <svg class="fort" viewBox="-430 -430 860 860" role="img" aria-label="A star-shaped fort seen from above. Its moat is dry and grassed over, and footpaths lead in from every side.">
+        <defs>
+          <path id="walls" d="M0-300L62-221 41-182 160-96 191-127 285-93 229-9 186-17 140 123 180 142 176 243 79 215 73 171-73 171-79 215-176 243-180 142-140 123-186-17-229-9-285-93-191-127-160-96-41-182-62-221Z"/>
+        </defs>
+        <use class="ditch" href="#walls"/>
+        <use class="water" href="#walls"/>
+        <g class="trees">
+          <circle cx="74" cy="-276" r="13"/><circle cx="94" cy="-256" r="9"/>
+          <circle cx="272" cy="42" r="16"/><circle cx="248" cy="68" r="10"/>
+          <circle cx="48" cy="262" r="13"/><circle cx="-228" cy="176" r="15"/>
+          <circle cx="-226" cy="148" r="9"/><circle cx="-300" cy="-20" r="13"/>
+          <circle cx="-84" cy="-256" r="12"/>
+          <circle cx="352" cy="-236" r="20"/><circle cx="386" cy="-212" r="13"/>
+          <circle cx="330" cy="262" r="18"/><circle cx="-396" cy="250" r="16"/>
+        </g>
+        <use class="wall" href="#walls"/>
+        <g class="paths">
+          <path pathLength="1" d="M1300-470C1000-380 700-470 430-400 300-366 200-370 160-290 135-240 125-172 101-139L30-42"/>
+          <path pathLength="1" d="M1300 60C1000 160 700 40 480 110 360 150 260 90 163 53L50 16"/>
+          <path pathLength="1" d="M0 2000C-60 1600 0 1240 60 1000 120 760-50 540 0 400 30 316 0 250 0 171V52"/>
+          <path pathLength="1" d="M-150 2000C-150 1600-240 1245-330 1000-440 700-380 480-350 330-320 190-250 90-163 53L-50 16"/>
+          <path pathLength="1" d="M284-378C200-425 60-425-20-420-130-412-190-360-185-300-180-240-125-172-101-139L-30-42"/>
+        </g>
+        <circle class="square" r="58"/>
+        <g class="houses">
+          <path d="M-20-122h40v34h-40zM88-46l34-11 12 36-34 11zM66 88l28-21 22 30-28 21zM-94 67l28 21-22 30-28-21zM-122-57l34 11-12 36-34-11z"/>
+        </g>
+        <circle class="tree" r="20"/>
+      </svg>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <article class="project">
+        <svg class="picture" viewBox="0 0 320 240" aria-hidden="true">
+          <rect width="320" height="240" fill="#dfe7f3"/>
+          <g fill="none" stroke-width="13" stroke-linecap="round">
+            <path stroke="#217541" d="M66 104c0 12 4 16 0 26"/>
+            <path stroke="#976000" d="M160 104c0 26 12 34 2 62"/>
+            <path stroke="#b21a1c" d="M254 104c0 34-16 44-4 72 6 16-2 24-10 34"/>
+          </g>
+          <g>
+            <rect x="28" y="40" width="76" height="68" rx="7" fill="#217541"/>
+            <rect x="122" y="40" width="76" height="68" rx="7" fill="#976000"/>
+            <rect x="216" y="40" width="76" height="68" rx="7" fill="#b21a1c"/>
+          </g>
+        </svg>
+        <div>
+          <h3>Liripip</h3>
+          <p class="lede">Keep up with the things you want to do every so often, like calling a friend or watering the plants.</p>
+          <p>Each habit is a tile that turns from green to red as it comes due. It also trails a tail, like the <i>liripipe</i> of a medieval hood: the longer it’s been, the longer the tail.</p>
+          <p class="facts">Built with Elixir and Phoenix. Licensed under AGPL-3.0.</p>
+          <p class="links">
+            <a href="https://github.com/Moatless-Labs/liripip">Source code<span class="hidden"> of Liripip</span></a>
+            <a href="https://github.com/Moatless-Labs/liripip#host-it-yourself">Host it yourself<span class="hidden">: Liripip</span></a>
+          </p>
+        </div>
+      </article>
+
+      <article class="project">
+        <svg class="picture" viewBox="0 0 320 240" aria-hidden="true">
+          <rect width="320" height="240" fill="#f3d9a4"/>
+          <rect x="92" y="22" width="136" height="196" rx="12" fill="#1f3763"/>
+          <rect x="104" y="34" width="112" height="156" rx="3" fill="#fff"/>
+          <circle cx="160" cy="204" r="6" fill="#f3d9a4"/>
+          <path fill="#1f3763" d="M116 48h88v12h-88z"/>
+          <path fill="#c9552f" d="M116 70h40v44h-40z"/>
+          <path stroke="#8d9ab3" stroke-width="5" d="M164 73h40M164 84h40M164 95h40M164 106h28M116 126h88M116 138h88M116 150h88M116 162h88M116 174h52"/>
+        </svg>
+        <div>
+          <h3>Courier</h3>
+          <p class="lede">Get the news delivered to your e-reader as an ebook.</p>
+          <p>Choose the sources, the days, and the time. Courier uses <a href="https://calibre-ebook.com/">Calibre</a> to turn them into an EPUB and emails it to your device. It can also make a one-off ebook from a list of links.</p>
+          <p class="facts">Built with Elixir and Phoenix. Licensed under MIT.</p>
+          <p class="links">
+            <a href="https://github.com/Moatless-Labs/courier">Source code<span class="hidden"> of Courier</span></a>
+            <a href="https://github.com/Moatless-Labs/courier#readme">Host it yourself<span class="hidden">: Courier</span></a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="manifesto-inner">
+        <h2 id="manifesto-title">Manifesto</h2>
+        <p class="opening">In business, a moat is what protects a company from its competitors. In software, it’s often dug around the customers. Their data won’t export, their friends are all inside, and leaving costs more than staying. We’d rather not dig one.</p>
+        <dl>
+          <div>
+            <dt>Leaving should be easy</dt>
+            <dd>Your data belongs to you. You should be able to take all of it with you, in a format that other software can read.</dd>
+          </div>
+          <div>
+            <dt>The source is open</dt>
+            <dd>Anyone can read our code, change it, and share it. If we take a project somewhere you don’t like, you can take it somewhere else.</dd>
+          </div>
+          <div>
+            <dt>It runs without us</dt>
+            <dd>You can host what we make on your own hardware. If Moatless Labs disappears tomorrow, your copy keeps working.</dd>
+          </div>
+          <div>
+            <dt>Small is fine</dt>
+            <dd>A tool can do one job and be finished. It doesn’t need a feed, a streak, or a reason to call you back.</dd>
+          </div>
+          <div>
+            <dt>Copy us</dt>
+            <dd>If someone builds a better version of our idea, people get better software. That’s a good result, even when it isn’t ours.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About us</h2>
+      <div>
+        <p class="lede">Moatless Labs is a small, independent software lab. We make tools that we want to use ourselves, and publish them for anyone else who wants them.</p>
+        <p>Most of what we build is a web app that fits on a home server. We like Elixir and Phoenix for that, and plain HTML where that’s enough, as it is for this site.</p>
+        <p>All our work happens in the open on GitHub. To report a bug, suggest an idea, or send a change, open an issue or a pull request on the project.</p>
+        <p class="links"><a href="https://github.com/Moatless-Labs">Moatless Labs on GitHub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>This site has no cookies, trackers, or scripts.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
