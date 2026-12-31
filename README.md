@@ -20,7 +20,9 @@ its picture, text, and links.
 
 ## Publish
 
-Any static host works. Serve the repository's root folder as it is.
+GitHub Pages serves the root folder of `main` at <https://moatlesslabs.com>, so
+merging a pull request publishes it. `CNAME` holds the domain, and `.nojekyll`
+tells GitHub to serve the files as they are.
 
 ## Font
 
