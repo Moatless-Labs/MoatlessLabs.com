@@ -175,10 +175,10 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 0.15em; }
 .picture { display: block; width: 100%; border-radius: 6px; }
 .facts { color: var(--woad-soft); }
 
-/* Manifesto */
+/* Values */
 
-.manifesto { background: var(--woad); color: var(--paper); }
-.manifesto-inner {
+.values { background: var(--woad); color: var(--paper); }
+.values-inner {
   max-width: calc(var(--width) + 2 * var(--gutter));
   margin: 0 auto;
   padding: clamp(4rem, 9vw, 7rem) var(--gutter);
@@ -189,20 +189,20 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 0.15em; }
   font-size: clamp(1.375rem, 2.6vw, 1.875rem);
   line-height: 1.4;
 }
-.manifesto dl { display: grid; gap: 2.75rem; margin-top: clamp(3rem, 6vw, 5rem); }
-.manifesto dl > div {
+.values dl { display: grid; gap: 2.75rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.values dl > div {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 0.6rem clamp(2rem, 5vw, 4.5rem);
 }
-.manifesto dt {
+.values dt {
   color: var(--meadow);
   font-size: clamp(1.625rem, 3vw, 2.25rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.manifesto dd { max-width: 36rem; font-size: 1.25rem; line-height: 1.55; }
+.values dd { max-width: 36rem; font-size: 1.25rem; line-height: 1.55; }
 
 /* About */
 
@@ -224,7 +224,7 @@ footer {
 
 @media (max-width: 48rem) {
   .meadow { min-height: 0; }
-  .hero, .project, .about, .manifesto dl > div { grid-template-columns: minmax(0, 1fr); }
+  .hero, .project, .about, .values dl > div { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 3rem; padding-bottom: 4rem; }
 }
 
