@@ -42,8 +42,8 @@ tells GitHub to serve the files as they are.
 ## Fonts
 
 [Overpass](https://github.com/RedHatOfficial/Overpass) is bundled under the
-[SIL Open Font License](fonts/overpass-OFL.txt), so that the site makes no
-outside requests. Only the Latin characters are included.
+[SIL Open Font License](fonts/overpass-OFL.txt), so that loading it
+makes no outside request. Only the Latin characters are included.
 
 The lettering is included as outlines, not as font files. Both fonts are also
 under the SIL Open Font License:
